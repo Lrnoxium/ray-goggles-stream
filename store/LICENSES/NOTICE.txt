@@ -1,0 +1,22 @@
+Ray for Windows
+===============
+
+Ray is free software: you can redistribute it and/or modify it under the terms of the
+GNU General Public License version 3 (GPL-3.0-only). The full license text is in GPL-3.0.txt.
+Ray comes with ABSOLUTELY NO WARRANTY.
+
+Ray's USB route (DUML packets, the goggles handshake and the video encoder settings) is a
+port of Goggles Bridge by Ammaar Alam (https://github.com/Ammaar-Alam/goggles-bridge),
+licensed under GPL-3.0.
+
+Components shipped with Ray
+---------------------------
+- FFmpeg 9.0.2 (ffmpeg.exe), "essentials" build by gyan.dev (https://www.gyan.dev/ffmpeg/builds/).
+  FFmpeg is licensed under the GNU GPL version 3 in this build (--enable-gpl --enable-version3).
+  FFmpeg source code: https://ffmpeg.org/download.html  (release 9.0.2)
+- Microsoft WebView2 Loader (WebView2Loader.dll), BSD-3-Clause; see WebView2Loader-LICENSE.txt.
+
+Source code
+-----------
+The complete corresponding source code of Ray is available from the address shown in
+Ray's Settings -> About -> Source code, and in the Microsoft Store description.

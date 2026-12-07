@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ray Gizlilik Politikası</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm legal page, short plain sentences. IDEA: the app's own settings card.
+   PICTURE: Ray's mark beside the title. COLOUR: white / Ray night #0e1116, Ray blue accent.
+   TYPE: Inter, 4 sizes. LAYOUT: one 720px column, Türkçe then English, link row on top. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--card:light-dark(#f3f5f8,#171c23);--ink:light-dark(#11161c,#eef1f5);--sub:light-dark(#56606c,#9aa3ae);--acc:light-dark(#1e6fd9,#4aa3f5);--rule:light-dark(#e2e6ec,#232a33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+.head{display:flex;gap:18px;align-items:center}
+.head svg{flex:none;width:64px;height:64px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:0;text-wrap:balance}
+.date{color:var(--sub);font-size:14px;margin-top:6px}
+.langs{display:flex;gap:18px;margin:24px 0 8px;font-size:15px}
+.lead{font-size:19px;line-height:1.5;background:var(--card);border-radius:16px;padding:20px 22px;margin:20px 0 8px}
+h2{font-size:22px;line-height:1.2;margin:36px 0 6px}
+h3{font-size:17px;margin:24px 0 4px}
+p,li{max-width:68ch}
+ul{padding-left:1.2em}
+code{font-size:14px;background:var(--card);padding:1px 6px;border-radius:6px}
+.lang{border-top:1px solid var(--rule);margin-top:40px;padding-top:8px}
+.lang:first-of-type{border-top:0;margin-top:0}
+</style>
+<div class="wrap">
+  <div class="head">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#16171d"/><path d="M33 28v44l30-22z" fill="#2e86f2"/><g fill="#4aa3f5"><rect x="66" y="29.5" width="18" height="7" rx="3.5"/><rect x="66" y="46.5" width="18" height="7" rx="3.5"/><rect x="66" y="63.5" width="12" height="7" rx="3.5"/></g></svg>
+    <div>
+      <h1>Ray Goggles Stream Gizlilik Politikası</h1>
+      <div class="date">Son güncelleme: 7 Aralık 2026 · Last updated: 7 December 2026</div>
+    </div>
+  </div>
+  <nav class="langs"><a href="#tr">Türkçe</a><a href="#en">English</a></nav>
+
+  <section class="lang" id="tr" lang="tr">
+    <p class="lead">Ray hiçbir kişisel veri toplamaz ve internete veri göndermez. Ekranın ve sesin yalnızca senin gözlüğüne gider.</p>
+
+    <h2>Ray neyi işler</h2>
+    <p>Ray, bilgisayarının ekran görüntüsünü ve Wi-Fi modunda bilgisayarının sesini DJI Goggles 2 gözlüğüne aktarır. Aktarım USB kablosuyla ya da yerel ağın üzerinden, yalnızca senin seçtiğin gözlüğe yapılır. Görüntü ve ses hiçbir sunucuya gönderilmez; mikrofon kullanılmaz.</p>
+
+    <h2>Bilgisayarında kalanlar</h2>
+    <ul>
+      <li>Ayarların ve son bağlantıların listesi (cihaz adı, tarih, süre): Ray'in uygulama verileri klasöründe.</li>
+      <li>Aldığın kayıtlar: <code>Videolar\Ray</code> klasöründe.</li>
+    </ul>
+    <p>Ray hata kaydı ya da kullanım kaydı tutmaz. Bu dosyalar bilgisayarından çıkmaz; istediğin zaman silebilirsin.</p>
+
+    <h2>Ağ</h2>
+    <p>Ray, Wi-Fi modunda gözlüğü yerel ağda SSDP/UPnP ile bulur. Gözlük görüntüyü bilgisayarından TCP 7780 bağlantı noktası üzerinden alır. Ray internetteki hiçbir sunucuya bağlanmaz.</p>
+
+    <h2>Satın alma ve Microsoft bileşenleri</h2>
+    <p>Microsoft Store'daki satın almayı ve lisansı Microsoft işler; bunlar için <a href="https://privacy.microsoft.com/">Microsoft Gizlilik Bildirimi</a> geçerlidir. Ray adını, e-posta adresini ya da ödeme bilgilerini görmez. Ray'in penceresi, Windows'un bir parçası olan Microsoft Edge WebView2 ile çizilir; WebView2 Microsoft'un kendi koşullarına tabidir.</p>
+
+    <h2>Hesap, reklam ve analiz yok</h2>
+    <p>Ray'de hesap, oturum açma, reklam, kullanım analizi ya da izleme yoktur. Çocuklar dahil kimseden veri toplanmaz.</p>
+
+    <h2>Destek</h2>
+    <p>Destek için bize yazarsan, gönderdiklerini yalnızca sana yardım etmek için kullanırız ve kimseyle paylaşmayız. İletişim için Ray'in Microsoft Store sayfasındaki destek e-posta adresini kullan.</p>
+
+    <h2>Değişiklikler</h2>
+    <p>Bu politika değişirse sayfanın başındaki tarih güncellenir.</p>
+  </section>
+
+  <section class="lang" id="en" lang="en">
+    <h2 style="margin-top:28px">Ray Goggles Stream Privacy Policy</h2>
+    <p class="lead">Ray collects no personal data and sends no data to the internet. Your screen and sound go only to your own goggles.</p>
+
+    <h3>What Ray handles</h3>
+    <p>Ray streams your PC's screen, and in Wi-Fi mode your PC's sound, to your DJI Goggles 2. The stream goes over a USB cable or your local network, only to the goggles you choose. Picture and sound are never sent to any server, and the microphone is never used.</p>
+
+    <h3>What stays on your PC</h3>
+    <ul>
+      <li>Your settings and a list of recent connections (device name, date, duration): in Ray's app data folder.</li>
+      <li>Your recordings: in <code>Videos\Ray</code>.</li>
+    </ul>
+    <p>Ray keeps no error log or usage log. These files never leave your PC, and you can delete them at any time.</p>
+
+    <h3>Network</h3>
+    <p>In Wi-Fi mode Ray finds the goggles on your local network with SSDP/UPnP. The goggles fetch the stream from your PC on TCP port 7780. Ray connects to no server on the internet.</p>
+
+    <h3>Purchase and Microsoft components</h3>
+    <p>Microsoft handles the Microsoft Store purchase and license, under the <a href="https://privacy.microsoft.com/">Microsoft Privacy Statement</a>. Ray never sees your name, email address or payment details. Ray's window is drawn with Microsoft Edge WebView2, part of Windows, which follows Microsoft's own terms.</p>
+
+    <h3>No accounts, ads or analytics</h3>
+    <p>Ray has no account, sign-in, ads, usage analytics or tracking. No data is collected from anyone, including children.</p>
+
+    <h3>Support</h3>
+    <p>If you contact us for support, we use what you send us only to help you and never share it. To reach us, use the support email address on Ray's Microsoft Store page.</p>
+
+    <h3>Changes</h3>
+    <p>If this policy changes, the date at the top of this page is updated.</p>
+  </section>
+</div>
+</body>
+</html>

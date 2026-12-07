@@ -1,0 +1,8 @@
+{
+  "_note": "Partner Center > Uygulama > Urun kimligi (Product identity) sayfasindaki degerler. Store paketi icin ilk uc deger zorunlu.",
+  "identityName": "RaySmartTech.RayGogglesStream",
+  "publisher": "CN=27DFDCC1-7298-42D2-BB20-F156AD4AF6FF",
+  "publisherDisplayName": "RaySmartTech",
+  "displayName": "Ray Goggles Stream",
+  "version": "1.1.2.0"
+}

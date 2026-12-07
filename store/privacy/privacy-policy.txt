@@ -1,0 +1,55 @@
+Ray Goggles Stream - Privacy Policy
+Last updated: 7 December 2026
+Publisher: RaySmartTech
+
+Ray Goggles Stream ("Ray") does not collect personal data and does not send any data to the internet.
+
+What Ray handles
+Ray captures your PC's screen and, in Wi-Fi mode, your PC's sound, and streams them to your DJI Goggles 2 over a USB cable or your local network. The stream goes only to the goggles you choose. Picture and sound are never sent to any server, and the microphone is never used.
+
+What stays on your PC
+Your settings and a list of recent connections (device name, date and duration) are stored in Ray's app data folder on your PC. Ray keeps no error log or usage log. Recordings you make are saved in your Videos\Ray folder. These files never leave your PC, and you can delete them at any time.
+
+Network
+In Wi-Fi mode Ray finds the goggles on your local network with SSDP/UPnP, and the goggles fetch the stream from your PC on TCP port 7780. Ray does not connect to any server on the internet.
+
+Purchases and Microsoft components
+Microsoft handles your purchase and license through the Microsoft Store, under the Microsoft Privacy Statement (https://privacy.microsoft.com). Ray never sees your name, email address or payment details. Ray's window uses Microsoft Edge WebView2, a Windows component that follows Microsoft's own terms.
+
+No accounts, ads or tracking
+Ray has no account or sign-in, no ads, no analytics and no tracking. It collects no data from anyone, including children.
+
+Support
+If you contact us for support, we use what you send us only to help you and never share it. You can reach us at the support email address on Ray's Microsoft Store page.
+
+Changes
+If this policy changes, the date at the top is updated.
+
+----------------------------------------
+
+Ray Goggles Stream - Gizlilik Politikası
+Son güncelleme: 7 Aralık 2026
+Yayıncı: RaySmartTech
+
+Ray Goggles Stream ("Ray") kişisel veri toplamaz ve internete hiçbir veri göndermez.
+
+Ray neyi işler
+Ray bilgisayarının ekranını, Wi-Fi modunda da bilgisayarının sesini yakalayıp USB kablosuyla ya da yerel ağ üzerinden DJI Goggles 2 gözlüğüne aktarır. Aktarım yalnızca senin seçtiğin gözlüğe gider. Görüntü ve ses hiçbir sunucuya gönderilmez, mikrofon hiç kullanılmaz.
+
+Bilgisayarında kalanlar
+Ayarların ve son bağlantıların listesi (cihaz adı, tarih ve süre) bilgisayarındaki Ray uygulama verileri klasöründe durur. Ray hata kaydı ya da kullanım kaydı tutmaz. Aldığın kayıtlar Videolar\Ray klasörüne kaydedilir. Bu dosyalar bilgisayarından çıkmaz; istediğin zaman silebilirsin.
+
+Ağ
+Ray, Wi-Fi modunda gözlüğü yerel ağda SSDP/UPnP ile bulur; gözlük görüntüyü bilgisayarından TCP 7780 bağlantı noktası üzerinden alır. Ray internetteki hiçbir sunucuya bağlanmaz.
+
+Satın alma ve Microsoft bileşenleri
+Satın almayı ve lisansı Microsoft Store üzerinden Microsoft işler; bunlar için Microsoft Gizlilik Bildirimi geçerlidir (https://privacy.microsoft.com). Ray adını, e-posta adresini ya da ödeme bilgilerini görmez. Ray'in penceresi, Windows'un bir parçası olan Microsoft Edge WebView2'yi kullanır; WebView2 Microsoft'un kendi koşullarına tabidir.
+
+Hesap, reklam ve izleme yok
+Ray'de hesap ya da oturum açma, reklam, kullanım analizi ve izleme yoktur. Çocuklar dahil kimseden veri toplanmaz.
+
+Destek
+Destek için bize yazarsan, gönderdiklerini yalnızca sana yardım etmek için kullanırız ve kimseyle paylaşmayız. Bize Ray'in Microsoft Store sayfasındaki destek e-posta adresinden ulaşabilirsin.
+
+Değişiklikler
+Bu politika değişirse en üstteki tarih güncellenir.

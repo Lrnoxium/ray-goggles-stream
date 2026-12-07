@@ -1,0 +1,74 @@
+Ray — Windows
+=============
+
+Ne yapar:
+  Bilgisayarının ekranını DJI Goggles 2'ye (ve Goggles Integra'ya) aktarır.
+  - Kablolu: gerçek zamanlı, simülatörde uçmak için. Gözlükte DJI Virtual Flight ekranında görünür.
+  - Wi-Fi: kablosuz, izlemek için (DLNA, ~1.5 sn gecikme).
+
+Kurulum GEREKMEZ. İki dosya aynı klasörde dursun:
+  - raywin.exe
+  - ffmpeg.exe
+raywin.exe'ye çift tıkla -> Ray kendi penceresinde açılır.
+  - Pencereyi kapatınca Ray tamamen kapanır: yayın durur, süren kayıt düzgünce bitirilir.
+  - Ray zaten açıkken tekrar çift tıklarsan yeni kopya açılmaz, açık pencere öne gelir.
+  - Pencerenin boyutu ve yeri bir sonraki açılışta hatırlanır.
+  - Pencere, Windows'un kendi Microsoft Edge WebView2 bileşenini kullanır (Windows 11'de hazır
+    gelir). Bilgisayarda yoksa Ray paneli eskisi gibi tarayıcıda açar; WebView2'yi Microsoft'un
+    sitesinden ("WebView2 Runtime") kurunca pencerede açılır. Tarayıcıda açmak istersen
+    RAY_BROWSER=1 ortam değişkeniyle başlat.
+
+KABLOLU kullanım:
+  0) Bir kez: DJI Assistant 2 (Consumer Drones Series)'i kur. Gözlüğün USB sürücüsü onunla gelir.
+     https://www.dji.com/downloads/softwares/dji-assistant-2-consumer-drones-series
+     (Goggles Bridge'i daha önce kullandıysan bu sürücü zaten kurulu.)
+  1) Gözlüğü aç, bilgisayara USB-A–USB-C kabloyla bağla.
+     USB-C–USB-C kablo ÇALIŞMAZ: Virtual Flight'ta gözlük kendini "ana cihaz" yapar (telefonla
+     böyle çalışır), bilgisayarın USB girişi ise yalnızca ana cihaz olabilir. Bilgisayarda yalnızca
+     USB-C giriş varsa araya bir USB-C→USB-A adaptör tak, gözlüğü A–C kabloyla bağla.
+  2) Gözlükte More -> DJI Virtual Flight'ı aç.
+  3) Ray'de "Kablolu"yu seç, Başlat'a bas.
+  Kabloyu çıkarıp takarsan Ray kendiliğinden yeniden bağlanır.
+  Ekran kartına göre en iyi kodlayıcıyı kendi seçer: NVIDIA (NVENC), AMD (AMF), ikisi de yoksa işlemci.
+  Kablolu modda ses bilgisayardan çalar; kablo yalnızca görüntüyü taşır.
+  Goggles Bridge açıksa kapat: ikisi aynı anda gözlüğe bağlanamaz.
+
+WI-FI kullanım:
+  1) Gözlükte: More -> Wireless Streaming'i aç. Bilgisayar ile gözlük AYNI Wi-Fi'de olsun.
+  2) Ray'de "Wi-Fi"yi seç, kaliteyi seç, Başlat'a bas. Gözlük otomatik bulunur.
+  İlk açılışta Windows Güvenlik Duvarı sorarsa: ÖZEL AĞLARA İZİN VER.
+  Wi-Fi'de gecikme ~1.5 sn'nin altına inmez — bu gözlüğün KENDİ oynatıcısının tamponu.
+
+(Akıllı Uygulama Denetimi engellerse Windows Güvenliği'nden kapatman gerekebilir.)
+
+Ses paneli (Wi-Fi modunda ana ekranda):
+  - Kaydırıcı: gözlükteki ses düzeyi. Hoparlör düğmesi: sessize al / sesi aç.
+  - "Windows ses düzeyini izle" açıkken Windows'tan sesi kısınca ya da kapatınca gözlükte de kısılır.
+    Kapalıyken gözlükteki ses yalnızca Ray'in kaydırıcısına bağlıdır (örneğin bilgisayar hoparlörü
+    sessizken gözlükte ses duymak için).
+  - Ses ile görüntü kendiliğinden eşleşir: ikisi de yakalandıkları anla zaman damgalanır,
+    ayar gerekmez.
+
+Kayıt (telefondaki gibi):
+  - Başlatmadan önce "Kayıtla başlat"a basarsan "Kayıt hazır" olur; yayın başlayınca kayıt kendiliğinden başlar.
+  - Yayın sırasında "Kayıt al" / "Kaydı durdur". Durdur'a basınca kayıt da biter.
+  - Dosyalar: Videolar\Ray klasöründe (Ayarlar -> Kayıtlar'dan açılır).
+
+Ayarlar (sol üstteki dişli):
+  - Görünüm: Aydınlık / Koyu / Cihazla aynı tema, uygulama içi renk (neon ve pastel dahil),
+    uygulama simgesi rengi (pencere, görev çubuğu ve Alt+Tab'deki simge)
+  - Dil: Türkçe, English, 中文, Español, Azərbaycanca
+  - Ses: Wi-Fi modunda bilgisayarda çalan tüm sesi gözlüğe aktarır (varsayılan açık)
+  - Bağlı cihaz: Wi-Fi'de hangi gözlüğe bağlanılacağı (otomatik ya da daha önce görülenlerden biri)
+  - Kayıtlar: kayıtları aç ya da klasörde göster
+  - Son bağlantılar: hangi cihaza, hangi yolla, ne zaman, ne kadar bağlandığın
+  - Nasıl bağlanırım: kısa rehber
+
+Ray'in ayarları ve bağlantı geçmişi %LocalAppData%\Ray klasöründe durur.
+Ray hata kaydı (log) tutmaz.
+
+Ray, Goggles Bridge'in (github.com/Ammaar-Alam/goggles-bridge) açık kaynak protokol
+çalışmasını kullanır ve GPL-3.0 lisanslıdır; kaynak kodu ayrı zip olarak gelir. Lisans metinleri
+LICENSES klasöründe (FFmpeg: GPL-3.0, gyan.dev derlemesi).
+Pencere için Microsoft'un WebView2Loader.dll'i (BSD lisanslı, Microsoft imzalı) raywin.exe'nin
+içinde gelir ve ilk açılışta %LocalAppData%\Ray klasörüne yazılır.
