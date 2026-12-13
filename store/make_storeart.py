@@ -55,4 +55,6 @@ if __name__ == "__main__":
     out.mkdir(parents=True, exist_ok=True)
     art(1080, 1080, out / "box-art-1080x1080.png", "PC → FPV goggles")
     art(720, 1080, out / "poster-art-720x1080.png", "PC → FPV goggles")
-    mark(300).save(out / "app-tile-icon-300x300.png")
+    art(1440, 2160, out / "poster-art-1440x2160.png", "PC → FPV goggles")
+    for n in (300, 150, 71):
+        mark(n).save(out / f"app-tile-icon-{n}x{n}.png")
