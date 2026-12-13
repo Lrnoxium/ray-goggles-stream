@@ -6,7 +6,7 @@ import (
 	"testing"
 )
 
-// Tests keep Ray's data folder (settings, history, license, log) in a temporary place.
+// Tests keep Ray's data folder (settings, history) in a temporary place.
 func TestMain(m *testing.M) {
 	dir, err := os.MkdirTemp("", "raytest-data")
 	if err != nil {

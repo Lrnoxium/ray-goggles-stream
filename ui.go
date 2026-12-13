@@ -102,12 +102,6 @@ const uiHTML = `<!DOCTYPE html>
   .ent{padding:8px 0}
   .ent b{font-size:15px;color:var(--txt)}
   .ent div{font-size:13px;color:var(--step);padding-top:2px}
-  .lic .lt{font-size:22px;font-weight:700;margin-bottom:2px}
-  .lic .note{font-size:14px}
-  .code{font-family:Consolas,'Cascadia Mono',monospace;font-size:28px;font-weight:700;letter-spacing:2px;text-align:center;background:var(--bg);color:var(--txt);border-radius:14px;padding:16px 10px;margin:0 0 12px;user-select:all}
-  .lic .big{background:var(--accent);font-size:18px;min-height:56px}
-  .lic .big.sec{background:#37474F}
-  .lic.drag .card{outline:3px dashed var(--accent);outline-offset:4px}
   .lv{font-size:17px;color:var(--txt)}
   .mono{font-family:Consolas,'Cascadia Mono',monospace;letter-spacing:1px}
   @media (max-width:860px){
@@ -138,24 +132,6 @@ const uiHTML = `<!DOCTYPE html>
         <span><div class="ft" id="volft"></div><div class="fn" id="volfn"></div></span></label>
     </div>
     <div class="card volp voff" id="voloff" style="display:none"><span id="voloffT"></span><button id="volOn"></button></div>
-  </div>
-</div>
-
-<!-- LICENSE: until a license file made for this computer is loaded -->
-<div id="lic" class="lic" style="display:none">
-  <div class="top"><button class="gear" onclick="openSettings()" title="">&#9881;</button></div>
-  <div class="col">
-    <div class="title">Ray</div>
-    <div class="card">
-      <div class="lt" id="licT"></div>
-      <div class="note" id="licN"></div>
-      <div class="label" style="margin-top:16px" id="licCL"></div>
-      <div class="code" id="licCode">…</div>
-      <button class="big sec" id="licCopy" onclick="copyCode()"></button>
-      <div class="note" id="licS" style="padding-bottom:12px"></div>
-      <button class="big" id="licLoad" onclick="q('licFile').click()"></button>
-      <input type="file" id="licFile" accept=".lisans" style="display:none" onchange="licPicked(this)">
-    </div>
   </div>
 </div>
 
@@ -226,20 +202,7 @@ var T={
    audioOff:"Ses aktarımı kapalı.",
    turnOn:"Aç",
    muteT:"Sessize al",
-   unmuteT:"Sesi aç",
-   licTitle:"Lisans gerekli",
-   licNote:"Ray'i kullanmak için bu bilgisayara özel bir lisans dosyası gerekiyor. Aşağıdaki makine kodunu Ray'i satın aldığın yere gönder.",
-   licCodeLabel:"Makine kodun",
-   licCopy:"Kodu kopyala",
-   licCopied:"Makine kodu kopyalandı",
-   licStep:"Lisans dosyası (.lisans) gelince aşağıdaki düğmeyle seç ya da dosyayı bu pencerenin üzerine sürükle.",
-   licLoad:"Lisans dosyasını seç",
-   licOk:"Lisans etkin",
-   licErrFormat:"Bu bir Ray lisans dosyası değil.",
-   licErrSig:"Lisans dosyası geçersiz ya da değiştirilmiş.",
-   licErrMachine:"Bu lisans başka bir bilgisayar için. Makine kodunu satıcıya tekrar gönder.",
-   licErrSave:"Lisans kaydedilemedi.",
-   licErrNoID:"Bu bilgisayarın makine kodu okunamadı."},
+   unmuteT:"Sesi aç"},
  en:{tagline:"",cable:"Cable",quality:"Quality",medium:"Medium",low:"Low latency",start:"Start",stop:"Stop",
    recOn:"● Record",recOff:"■ Stop recording",settings:"Settings",appearance:"Appearance",brightness:"Brightness",
    light:"Light",dark:"Dark",system:"System",inapp:"In-app colour",language:"Language",audio:"Audio",
@@ -293,20 +256,7 @@ var T={
    audioOff:"Audio streaming is off.",
    turnOn:"Turn on",
    muteT:"Mute",
-   unmuteT:"Unmute",
-   licTitle:"License required",
-   licNote:"Ray needs a license file made for this computer. Send the machine code below to where you bought Ray.",
-   licCodeLabel:"Your machine code",
-   licCopy:"Copy code",
-   licCopied:"Machine code copied",
-   licStep:"When you get the license file (.lisans), choose it with the button below or drag it onto this window.",
-   licLoad:"Choose license file",
-   licOk:"License active",
-   licErrFormat:"This is not a Ray license file.",
-   licErrSig:"The license file is invalid or has been altered.",
-   licErrMachine:"This license is for another computer. Send your machine code to the seller again.",
-   licErrSave:"The license couldn't be saved.",
-   licErrNoID:"This computer's machine code couldn't be read."},
+   unmuteT:"Unmute"},
  zh:{tagline:"",cable:"有线",quality:"画质",medium:"中等",low:"低延迟",start:"开始",stop:"停止",
    recOn:"● 录制",recOff:"■ 停止录制",settings:"设置",appearance:"外观",brightness:"亮度",
    light:"浅色",dark:"深色",system:"跟随系统",inapp:"应用内颜色",language:"语言",audio:"声音",
@@ -360,20 +310,7 @@ var T={
    audioOff:"音频传输已关闭。",
    turnOn:"开启",
    muteT:"静音",
-   unmuteT:"取消静音",
-   licTitle:"需要许可证",
-   licNote:"使用 Ray 需要为这台电脑生成的许可证文件。请把下面的机器码发给你购买 Ray 的卖家。",
-   licCodeLabel:"你的机器码",
-   licCopy:"复制机器码",
-   licCopied:"机器码已复制",
-   licStep:"收到许可证文件（.lisans）后，用下面的按钮选择它，或把它拖到此窗口上。",
-   licLoad:"选择许可证文件",
-   licOk:"许可证已激活",
-   licErrFormat:"这不是 Ray 许可证文件。",
-   licErrSig:"许可证文件无效或已被修改。",
-   licErrMachine:"此许可证属于另一台电脑。请重新把机器码发给卖家。",
-   licErrSave:"无法保存许可证。",
-   licErrNoID:"无法读取这台电脑的机器码。"},
+   unmuteT:"取消静音"},
  es:{tagline:"",cable:"Cable",quality:"Calidad",medium:"Media",low:"Baja latencia",start:"Iniciar",stop:"Detener",
    recOn:"● Grabar",recOff:"■ Detener grabación",settings:"Ajustes",appearance:"Apariencia",brightness:"Brillo",
    light:"Claro",dark:"Oscuro",system:"Como el sistema",inapp:"Color de la interfaz",language:"Idioma",audio:"Sonido",
@@ -427,20 +364,7 @@ var T={
    audioOff:"La transmisión de sonido está desactivada.",
    turnOn:"Activar",
    muteT:"Silenciar",
-   unmuteT:"Activar sonido",
-   licTitle:"Se necesita licencia",
-   licNote:"Ray necesita un archivo de licencia hecho para este ordenador. Envía el código de equipo de abajo a quien te vendió Ray.",
-   licCodeLabel:"Tu código de equipo",
-   licCopy:"Copiar código",
-   licCopied:"Código de equipo copiado",
-   licStep:"Cuando recibas el archivo de licencia (.lisans), elígelo con el botón de abajo o arrástralo a esta ventana.",
-   licLoad:"Elegir archivo de licencia",
-   licOk:"Licencia activa",
-   licErrFormat:"Esto no es un archivo de licencia de Ray.",
-   licErrSig:"El archivo de licencia no es válido o ha sido modificado.",
-   licErrMachine:"Esta licencia es para otro ordenador. Vuelve a enviar tu código de equipo al vendedor.",
-   licErrSave:"No se pudo guardar la licencia.",
-   licErrNoID:"No se pudo leer el código de equipo de este ordenador."},
+   unmuteT:"Activar sonido"},
  az:{tagline:"",cable:"Kabelli",quality:"Keyfiyyət",medium:"Orta",low:"Aşağı gecikmə",start:"Başlat",stop:"Dayandır",
    recOn:"● Qeyd et",recOff:"■ Qeydi dayandır",settings:"Ayarlar",appearance:"Görünüş",brightness:"Parlaqlıq",
    light:"İşıqlı",dark:"Tünd",system:"Cihazla eyni",inapp:"Tətbiq daxili rəng",language:"Dil",audio:"Səs",
@@ -494,20 +418,7 @@ var T={
    audioOff:"Səs ötürülməsi bağlıdır.",
    turnOn:"Aç",
    muteT:"Səssiz et",
-   unmuteT:"Səsi aç",
-   licTitle:"Lisenziya lazımdır",
-   licNote:"Ray-dən istifadə üçün bu kompüterə xüsusi lisenziya faylı lazımdır. Aşağıdakı maşın kodunu Ray-i aldığın yerə göndər.",
-   licCodeLabel:"Maşın kodun",
-   licCopy:"Kodu kopyala",
-   licCopied:"Maşın kodu kopyalandı",
-   licStep:"Lisenziya faylı (.lisans) gələndə onu aşağıdakı düymə ilə seç və ya bu pəncərənin üzərinə sürüklə.",
-   licLoad:"Lisenziya faylını seç",
-   licOk:"Lisenziya aktivdir",
-   licErrFormat:"Bu, Ray lisenziya faylı deyil.",
-   licErrSig:"Lisenziya faylı etibarsızdır və ya dəyişdirilib.",
-   licErrMachine:"Bu lisenziya başqa kompüter üçündür. Maşın kodunu satıcıya yenidən göndər.",
-   licErrSave:"Lisenziyanı saxlamaq mümkün olmadı.",
-   licErrNoID:"Bu kompüterin maşın kodu oxuna bilmədi."}
+   unmuteT:"Səsi aç"}
 };
 var PAL=[ // the phone's palettes: accent, link colour on dark, link colour on light
  {k:"blue",c:"#1E88E5",ld:"#7FB8FF",ll:"#1565C0"},{k:"teal",c:"#00ACC1",ld:"#6FE0EE",ll:"#00838F"},
@@ -580,40 +491,13 @@ function pop(msg,err){var d=document.createElement("div");if(err)d.className="er
   q("pop").appendChild(d);
   setTimeout(function(){d.style.opacity=0;setTimeout(function(){d.remove()},300)},err?5000:2600);}
 function show(p){var home=p==="home";
-  q("home").style.display=home&&licensed?"block":"none";
-  q("lic").style.display=home&&!licensed?"block":"none";
+  q("home").style.display=home?"block":"none";
   q("set").style.display=p==="set"?"block":"none";
-  if(home){if(licensed)renderHome();else renderLic();}}
+  if(home)renderHome();}
 
-// ---------- LICENSE ----------
-var licensed=false, licInfo={};
-var LIC_ERR={format:"licErrFormat",signature:"licErrSig",machine:"licErrMachine",save:"licErrSave",noid:"licErrNoID"};
-function renderLic(){
-  q("licT").textContent=t("licTitle");q("licN").textContent=t(licInfo.error==="noid"?"licErrNoID":"licNote");
-  q("licCL").textContent=t("licCodeLabel");q("licCode").textContent=licInfo.machine||"—";
-  q("licCopy").textContent=t("licCopy");q("licS").textContent=t("licStep");q("licLoad").textContent=t("licLoad");}
-function fallbackCopy(c){var ta=document.createElement("textarea");ta.value=c;document.body.appendChild(ta);ta.select();
-  try{document.execCommand("copy");}catch(e){}ta.remove();}
-function copyCode(){var c=licInfo.machine||"";if(!c)return;
-  var done=function(){pop(t("licCopied"));};
-  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(c).then(done,function(){fallbackCopy(c);done();});
-  else{fallbackCopy(c);done();}}
-function sendLicense(f){
-  if(f.size>65536){pop(t("licErrFormat"),true);return;}
-  f.text().then(function(txt){return fetch("/api/license",{method:"POST",body:txt});}).then(function(r){return r.json();}).then(function(j){
-    if(!j.ok){pop(t(LIC_ERR[j.error]||"licErrFormat"),true);return;}
-    pop(t("licOk")+(j.name?" · "+j.name:""));
-    licensed=true;licInfo.ok=true;licInfo.name=j.name;
-    if(q("set").style.display==="none")show("home");else renderSettings();
-    refresh();
-  }).catch(function(){pop(t("licErrFormat"),true);});}
-function licPicked(inp){if(inp.files&&inp.files[0])sendLicense(inp.files[0]);inp.value="";}
-// a .lisans file dropped anywhere on the window (and nothing else opens in place of the panel)
-document.addEventListener("dragover",function(e){e.preventDefault();if(!licensed)q("lic").classList.add("drag");});
-document.addEventListener("dragleave",function(e){if(!e.relatedTarget)q("lic").classList.remove("drag");});
-document.addEventListener("drop",function(e){e.preventDefault();q("lic").classList.remove("drag");
-  var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
-  if(f&&/\.lisans$/i.test(f.name))sendLicense(f);else if(f)pop(t("licErrFormat"),true);});
+// a file dropped on the window must not open in place of the panel
+document.addEventListener("dragover",function(e){e.preventDefault();});
+document.addEventListener("drop",function(e){e.preventDefault();});
 function openSettings(){detailOpen=false;show("set");renderSettings();}
 function closeDetail(){detailOpen=false;renderSettings();}
 function pad2(n){return (n<10?"0":"")+n;}
@@ -679,7 +563,6 @@ q("go").onclick=function(){
   fetch(url,{method:"POST"}).then(function(r){return r.json()}).then(function(j){
     go.disabled=false;
     if(!j.ok){
-      if(j.error==="license"){refresh();return;}
       if(st.mode==="cable")pop(j.error==="driver"?t("cDriver"):t("cNotFound"),true);
       else pop(j.error==="firewall"?t("firewall"):t("notfound"),true);
     }else if(st.mode==="wifi")pop(t("connected")+(j.device?" · "+j.device:""));
@@ -746,9 +629,6 @@ function renderStatus(s){
 }
 function refresh(){return fetch("/api/status").then(function(r){return r.json()}).then(function(s){
   lastStatus=s;var c=s.cable||{};
-  licInfo=s.license||{};var nowLic=!!licInfo.ok;
-  if(nowLic!==licensed){licensed=nowLic;if(q("set").style.display==="none")show("home");}
-  else if(!licensed&&q("lic").style.display!=="none")renderLic();
   running=!!(s.active||c.active);recording=!!s.recording;armed=!!s.armed;liveNow=!!(s.streaming||c.phase==="live");
   since=s.since||0;recSince=s.recSince||0;
   if(running&&!wasRunning){samples=[];runStart=Date.now();}
@@ -853,7 +733,6 @@ fetch("/api/status").then(function(r){return r.json()}).then(function(s){
   st.lang=s.lang||"tr";st.theme=s.theme||"dark";st.palette=s.palette||"blue";st.quality=(s.quality==null?2:s.quality);st.audio=!!s.audio;
   st.mode=s.mode==="wifi"?"wifi":"cable";st.icon=s.icon||"blue";
   st.vol=(s.vol==null?100:s.vol);st.muted=!!s.muted;st.follow=s.follow!==false;
-  licInfo=s.license||{};licensed=!!licInfo.ok;
   applyTheme();show("home");refresh();
 });
 setInterval(refresh,1000);

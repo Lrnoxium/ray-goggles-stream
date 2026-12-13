@@ -15,7 +15,7 @@ var (
 )
 
 // isPackaged reports whether Ray runs from its MSIX package, i.e. it was installed from the
-// Microsoft Store. The Store then handles the purchase and the license.
+// Microsoft Store.
 func isPackaged() bool {
 	packagedOnce.Do(func() {
 		p := syscall.NewLazyDLL("kernel32.dll").NewProc("GetCurrentPackageFullName")

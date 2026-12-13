@@ -16,7 +16,7 @@ import (
 )
 
 const (
-	appVersion  = "1.1.2"
+	appVersion  = "1.1.3"
 	controlAddr = "127.0.0.1:7777"
 	streamPort  = "7780"
 )
@@ -71,7 +71,6 @@ func main() {
 	os.Remove(dataPath("raywin.log"))
 	log.Printf("Ray for Windows %s starting (Store package: %v)", appVersion, isPackaged())
 	logInterfaces()
-	loadLicense()
 
 	app := &App{}
 	app.hub = &Hub{}
@@ -130,7 +129,6 @@ func main() {
 	mux.HandleFunc("/api/recordings", app.handleRecordings)
 	mux.HandleFunc("/api/openfolder", app.handleOpenFolder)
 	mux.HandleFunc("/api/history", app.handleHistory)
-	mux.HandleFunc("/api/license", app.handleLicense)
 	mux.Handle("/rec/", http.StripPrefix("/rec/", http.FileServer(http.Dir(recordingsDir()))))
 
 	go func() {
@@ -265,8 +263,7 @@ func (a *App) handleStatus(w http.ResponseWriter, r *http.Request) {
 		"quality": p.Quality, "audio": p.Audio, "mode": p.Mode,
 		"icon": p.Icon, "prefDevice": p.Device, "seen": append([]string{}, p.Seen...),
 		"vol": p.Volume, "muted": p.Muted, "follow": p.Follow, "win": winLevel(p.Mode),
-		"license": license.status(), "version": appVersion,
-		"live": nums, "since": ms(since), "recSince": ms(recSince), "armed": armed, "now": time.Now().UnixMilli(),
+		"version": appVersion, "live": nums, "since": ms(since), "recSince": ms(recSince), "armed": armed, "now": time.Now().UnixMilli(),
 		"cable": map[string]any{
 			"active": a.cable.isActive(), "phase": phase, "model": model,
 			"error": cErr, "stats": cStats, "usb": usb,
@@ -275,9 +272,6 @@ func (a *App) handleStatus(w http.ResponseWriter, r *http.Request) {
 }
 
 func (a *App) handleStart(w http.ResponseWriter, r *http.Request) {
-	if needLicense(w) {
-		return
-	}
 	if r.URL.Query().Get("mode") == "cable" {
 		a.startCable(w)
 		return
@@ -510,9 +504,6 @@ func (a *App) handleSettings(w http.ResponseWriter, r *http.Request) {
 }
 
 func (a *App) handleRecord(w http.ResponseWriter, r *http.Request) {
-	if q := r.URL.Query(); (q.Get("arm") == "1" || q.Get("on") == "1" || q.Get("on") == "true") && needLicense(w) {
-		return
-	}
 	if arm := r.URL.Query().Get("arm"); arm != "" { // before Start: record once the stream is live
 		a.mu.Lock()
 		a.armRec = arm == "1"

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package main
 
-// Ray keeps its own files — settings, connection history, license and log — in
+// Ray keeps its own files — settings and connection history — in
 // %LocalAppData%\Ray. The Microsoft Store installs Ray in a read-only folder; the zip versions up
 // to 1.0.0 kept these files next to raywin.exe, and they are copied over once.
 
@@ -17,7 +17,7 @@ func dataPath(name string) string {
 	return filepath.Join(d, name)
 }
 
-var oldDataFiles = []string{"raysettings.json", "rayhistory.json", licenseFile}
+var oldDataFiles = []string{"raysettings.json", "rayhistory.json"}
 
 // moveOldDataFiles copies files an older Ray wrote next to raywin.exe into the data folder,
 // unless the data folder already has them. The old copies stay where they are.

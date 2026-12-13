@@ -77,7 +77,7 @@ func panelURL(base, u string) bool {
 }
 
 // rayDataDir is %LocalAppData%\Ray: the WebView2 loader, the WebView2 profile and (when the
-// exe's folder isn't writable) the license live there.
+// exe's folder isn't writable) live there.
 func rayDataDir() string {
 	if d, err := os.UserCacheDir(); err == nil && d != "" {
 		return filepath.Join(d, "Ray")

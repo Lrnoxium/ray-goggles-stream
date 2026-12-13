@@ -6,10 +6,13 @@ Ne yapar:
   - Kablolu: gerçek zamanlı, simülatörde uçmak için. Gözlükte DJI Virtual Flight ekranında görünür.
   - Wi-Fi: kablosuz, izlemek için (DLNA, ~1.5 sn gecikme).
 
-Kurulum GEREKMEZ. İki dosya aynı klasörde dursun:
+Kurulum GEREKMEZ, lisans da gerekmez. Zip'i bir klasöre çıkar ("Tümünü ayıkla"). İki dosya aynı
+klasörde dursun:
   - raywin.exe
   - ffmpeg.exe
 raywin.exe'ye çift tıkla -> Ray kendi penceresinde açılır.
+  - İlk açılışta Windows "Windows bilgisayarınızı korudu" diyebilir: Ray imzasız, yeni bir
+    uygulama olduğu için. "Ek bilgi" -> "Yine de çalıştır"a bas. Bir kez sorar.
   - Pencereyi kapatınca Ray tamamen kapanır: yayın durur, süren kayıt düzgünce bitirilir.
   - Ray zaten açıkken tekrar çift tıklarsan yeni kopya açılmaz, açık pencere öne gelir.
   - Pencerenin boyutu ve yeri bir sonraki açılışta hatırlanır.
@@ -39,7 +42,9 @@ WI-FI kullanım:
   İlk açılışta Windows Güvenlik Duvarı sorarsa: ÖZEL AĞLARA İZİN VER.
   Wi-Fi'de gecikme ~1.5 sn'nin altına inmez — bu gözlüğün KENDİ oynatıcısının tamponu.
 
-(Akıllı Uygulama Denetimi engellerse Windows Güvenliği'nden kapatman gerekebilir.)
+(Windows 11'de Akıllı Uygulama Denetimi açıksa imzasız uygulamaları hiç çalıştırmaz, "Yine de
+çalıştır" seçeneği de çıkmaz. O zaman Windows Güvenliği -> Uygulama ve tarayıcı denetimi ->
+Akıllı Uygulama Denetimi'nden kapatman gerekir.)
 
 Ses paneli (Wi-Fi modunda ana ekranda):
   - Kaydırıcı: gözlükteki ses düzeyi. Hoparlör düğmesi: sessize al / sesi aç.
@@ -68,7 +73,8 @@ Ray'in ayarları ve bağlantı geçmişi %LocalAppData%\Ray klasöründe durur.
 Ray hata kaydı (log) tutmaz.
 
 Ray, Goggles Bridge'in (github.com/Ammaar-Alam/goggles-bridge) açık kaynak protokol
-çalışmasını kullanır ve GPL-3.0 lisanslıdır; kaynak kodu ayrı zip olarak gelir. Lisans metinleri
-LICENSES klasöründe (FFmpeg: GPL-3.0, gyan.dev derlemesi).
+çalışmasını kullanır ve GPL-3.0 lisanslıdır; kaynak kodu
+github.com/Lrnoxium/ray-goggles-stream adresinde. Lisans metinleri LICENSES klasöründe
+(FFmpeg: GPL-3.0, gyan.dev derlemesi).
 Pencere için Microsoft'un WebView2Loader.dll'i (BSD lisanslı, Microsoft imzalı) raywin.exe'nin
 içinde gelir ve ilk açılışta %LocalAppData%\Ray klasörüne yazılır.
