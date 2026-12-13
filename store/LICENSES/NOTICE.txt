@@ -18,5 +18,5 @@ Components shipped with Ray
 
 Source code
 -----------
-The complete corresponding source code of Ray is available from the address shown in
-Ray's Settings -> About -> Source code, and in the Microsoft Store description.
+The complete corresponding source code of Ray is available at
+https://github.com/Lrnoxium/ray-goggles-stream
