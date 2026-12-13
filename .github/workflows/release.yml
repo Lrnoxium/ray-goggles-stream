@@ -1,0 +1,45 @@
+# Builds the ready-to-run Ray PC zip and attaches it to the release when a release is published.
+name: Release zip
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to attach the zip to (e.g. v1.1.3)
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name || inputs.tag }}
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24.7"
+
+      - name: Get FFmpeg 9.0.2 (gyan.dev essentials build, from imageio-ffmpeg 0.8.2)
+        run: |
+          pip download imageio-ffmpeg==0.8.2 --platform win_amd64 --only-binary=:all: --no-deps -d /tmp/ff
+          unzip -j /tmp/ff/imageio_ffmpeg-0.8.2-py3-none-win_amd64.whl 'imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v9.0.2.exe' -d /tmp/ff
+          mv /tmp/ff/ffmpeg-win-x86_64-v9.0.2.exe res/ffmpeg.exe
+          echo "3256173f3f8bffd7df12227c68adf68025edb1832273a9530688a7bb1ed8edec  res/ffmpeg.exe" | sha256sum -c
+
+      - name: Test
+        run: go test ./...
+
+      - name: Build zip
+        run: python3 build_zip.py dist
+
+      - name: Attach to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: gh release upload "$TAG" dist/Ray-PC-*.zip --clobber --repo "$GITHUB_REPOSITORY"
